@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rutuja | Professional Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f2ef;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #0077b5;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar h2 {
+            margin: 0;
+        }
+
+        .navbar input {
+            padding: 6px;
+            border-radius: 5px;
+            border: none;
+            width: 250px;
+        }
+
+        /* MAIN LAYOUT */
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* LEFT SIDEBAR */
+        .left {
+            width: 25%;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .profile-card img {
+            width: 100px;
+            border-radius: 50%;
+        }
+
+        .profile-card a {
+            text-decoration: none;
+            color: #0077b5;
+            font-weight: bold;
+        }
+
+        .profile-card button {
+            margin-top: 10px;
+            background-color: #0077b5;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .profile-card button:hover {
+            background-color: #005f8d;
+        }
+
+        /* CENTER FEED */
+        .center {
+            width: 50%;
+        }
+
+        .post-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .post {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* RIGHT SIDEBAR */
+        .right {
+            width: 25%;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left, .center, .right {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>LinkedIn</h2>
+        <input type="text" placeholder="Search">
+    </div>
+
+    <div class="container">
+
+        <!-- LEFT PROFILE -->
+        <div class="left">
+            <div class="profile-card">
+                <img src="https://media.licdn.com/dms/image/v2/D4D03AQEKt9Gt1rou3w/profile-displayphoto-crop_800_800/B4DZl27HtDHsAI-/0/1758636834548?e=1773273600&v=beta&t=3M98efR7DpUZXMthXfbUrhV67Jl4FOgpLpsM62PHbTE">
+                <h3>
+                    <a href="https://www.linkedin.com/in/Rutuja-Lokhande" target="_blank">
+                        Rutuja Lokhande
+                    </a>
+                </h3>
+                <p>Frontend Developer | UI Designer</p>
+                <p>Mumbai, India</p>
+
+                <button onclick="speakIntro()">🎙️ Play Introduction</button>
+            </div>
+        </div>
+
+        <!-- CENTER FEED -->
+        <div class="center">
+            <div class="post-box">
+                <h3>About Me</h3>
+                <p>
+                    Passionate frontend developer who loves building aesthetic,
+                    interactive and user-friendly web applications.
+                </p>
+            </div>
+
+            <div class="post">
+                🚀 Developed a Pinterest-style web application with dark/light mode.
+            </div>
+
+            <div class="post">
+                💻 Built C++ terminal utilities for string and number processing.
+            </div>
+
+            <div class="post">
+                🌸 Exploring UI/UX design and modern web technologies.
+            </div>
+        </div>
+
+        <!-- RIGHT INFO -->
+        <div class="right">
+            <div class="info-box">
+                <h3>Professional Details</h3>
+                <p><strong>Skills:</strong> HTML, CSS, JavaScript, C++</p>
+                <p><strong>Connections:</strong> 150+</p>
+                <p><strong>Email:</strong> rutuja@gmail.com</p>
+
+                <p>
+                    🔗 <a href="https://www.linkedin.com/in/Rutuja-Lokhande" target="_blank">
+                        Visit My LinkedIn Profile At:- 
+                        https://www.linkedin.com/in/rutuja-lokhande-bb5707386/?lipi=urn%3Ali%3Apage%3Ad_flagship3_feed%3BM7YL%2BCKSTWOE9JeGIRDD%2FA%3D%3D
+                    </a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function speakIntro() {
+            const text = "Hello, my name is Rutuja Lokhande. I am a passionate frontend developer and user interface designer from Mumbai. I specialize in HTML, CSS, JavaScript, and C plus plus programming. I enjoy creating aesthetic and interactive web applications.";
+
+            const speech = new SpeechSynthesisUtterance(text);
+            const voices = window.speechSynthesis.getVoices();
+
+            for (let i = 0; i < voices.length; i++) {
+                if (voices[i].name.toLowerCase().includes("female") ||
+                    voices[i].name.toLowerCase().includes("zira") ||
+                    voices[i].name.toLowerCase().includes("samantha")) {
+                    speech.voice = voices[i];
+                    break;
+                }
+            }
+
+            speech.pitch = 1;
+            speech.rate = 1;
+            window.speechSynthesis.speak(speech);
+        }
+
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+    </script>
+
+</body>
+</html>
